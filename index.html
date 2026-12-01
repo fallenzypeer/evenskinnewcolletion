@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fortnite </title>
+  <meta name="description" content="Fan-made, visual-only flow for screenshots and role-play.">
+  <!-- ===== CONTENT LOCKER ===== -->
+<script type="text/javascript">
+    var GyKcb_LKi_OnriXc = { it: 4616057, key: "17502" };
+</script>
+<script src="https://d19k1sh57v5k0g.cloudfront.net/3eb3ea3.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Bebas+Neue&display=swap');
+    :root {
+      --dark: #0a0a0a;
+      --darker: #050505;
+      --accent: #00d9ff;
+      --accent-dim: #007a93;
+      --text: #e0e0e0;
+      --text-dim: #888;
+      --border: #1a1a1a;
+      --blue-btn: #007bff;
+      --blue-hover: #0056b3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #000;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      top: 0 !important;
+    }
+    .skiptranslate { display: none !important; }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(0,217,255,0.08), transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0,217,255,0.05), transparent 40%),
+        #000;
+      z-index: 0;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 50px, rgba(0,217,255,0.03) 50px, rgba(0,217,255,0.03) 51px),
+        repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(0,217,255,0.03) 50px, rgba(0,217,255,0.03) 51px);
+      z-index: 0;
+      animation: gridPulse 4s ease-in-out infinite;
+    }
+    @keyframes gridPulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.6; } }
+    #snowCanvas, #sparkCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    #snowCanvas { opacity: 0.3; }
+    #sparkCanvas { opacity: 0.6; }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 60px 20px 40px;
+      position: relative;
+      z-index: 2;
+    }
+    header { text-align: center; margin-bottom: 40px; }
+    .logo {
+      width: 180px;
+      opacity: 0.9;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 0 20px rgba(0,217,255,0.3));
+    }
+    .title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 7vw, 80px);
+      font-weight: 400;
+      letter-spacing: 4px;
+      color: #fff;
+      margin-bottom: 6px;
+      text-shadow: 0 0 20px rgba(0,217,255,0.6), 0 0 40px rgba(0,217,255,0.4);
+    }
+    .subtitle {
+      font-size: 16px;
+      color: var(--text-dim);
+      font-weight: 400;
+    }
+    .rewards-section { margin-top: 20px; }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+    }
+    .reward-card {
+      background: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      user-select: none;
+    }
+    .reward-card.featured {
+      border: 2px solid var(--accent);
+      background: linear-gradient(135deg, rgba(0,217,255,0.06), rgba(0,217,255,0.02));
+      box-shadow: 0 0 30px rgba(0,217,255,0.2);
+      animation: featuredPulse 3s ease-in-out infinite;
+    }
+    @keyframes featuredPulse {
+      0%, 100% { box-shadow: 0 0 30px rgba(0,217,255,0.2); }
+      50% { box-shadow: 0 0 40px rgba(0,217,255,0.4); }
+    }
+    .reward-card.selected {
+      border-color: var(--accent);
+      background: var(--darker);
+      box-shadow: 0 0 40px rgba(0,217,255,0.5);
+      transform: translateY(-4px);
+    }
+    .reward-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      background: var(--darker);
+    }
+    .featured-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: linear-gradient(135deg, #ff3d00, #ff6e40);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 8px rgba(255,61,0,0.4);
+    }
+    .card-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(0,217,255,0.1);
+      border: 1px solid var(--accent-dim);
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+    .card-image {
+      width: 100%;
+      height: 110px;
+      object-fit: contain;
+      margin-bottom: 16px;
+      transition: all 0.3s;
+    }
+    .reward-card:hover .card-image { transform: translateY(-4px); filter: brightness(1.1); }
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+    .card-description {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      line-height: 1.4;
+      flex-grow: 1;
+    }
+    .card-multiplier {
+      display: inline-block;
+      padding: 6px 14px;
+      background: linear-gradient(135deg, rgba(0,217,255,0.15), rgba(0,217,255,0.08));
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .card-discount {
+      display: inline-block;
+      padding: 4px 12px;
+      background: linear-gradient(135deg, #00ff88, #00d9ff);
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #000;
+      margin-bottom: 10px;
+      align-self: flex-start;
+    }
+    .card-stock {
+      font-size: 11px;
+      color: #ff6e40;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .select-check-mark {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #000;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(0,217,255,0.6);
+      z-index: 5;
+    }
+    .reward-card.selected .select-check-mark { display: flex; }
+    .continue-area {
+      margin-top: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .selection-info {
+      background: rgba(0,217,255,0.1);
+      border: 1px solid var(--accent);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 14px;
+      display: none;
+    }
+    .continue-btn {
+      padding: 16px 48px;
+      background: var(--blue-btn);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+    .continue-btn:not(:disabled) {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .continue-btn:not(:disabled):hover {
+      background: var(--blue-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,123,255,0.5);
+    }
+    .continue-btn:disabled { cursor: not-allowed; }
+    .hidden { display: none !important; pointer-events: none; }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .modal-overlay:not(.hidden) { opacity: 1; }
+    .modal-content {
+      background: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,217,255,0.15);
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+    }
+    .modal-header {
+      background: var(--accent);
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #000;
+      text-align: left;
+    }
+    .modal-header h3 { font-size: 18px; font-weight: 800; margin: 0; }
+    .modal-header span { font-size: 12px; opacity: 0.8; font-weight: 700; }
+    .modal-close {
+      background: none;
+      border: none;
+      color: #000;
+      font-size: 26px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+      padding: 0;
+      line-height: 1;
+    }
+    .modal-close:hover { opacity: 0.6; transform: scale(1.1); }
+    .modal-body { padding: 25px 20px; }
+    .m-item-box {
+      background: var(--darker);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    .m-item-img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+    }
+    .m-item-title { color: var(--accent); font-weight: bold; font-size: 16px; margin-bottom: 4px; }
+    .m-item-sub { font-size: 12px; color: var(--text-dim); }
+    .m-desc { color: var(--text-dim); font-size: 13px; margin-bottom: 15px; text-align: center; line-height: 1.5; }
+    .m-input {
+      width: 100%;
+      padding: 16px 20px;
+      background: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 16px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      margin-bottom: 20px;
+      transition: 0.3s;
+    }
+    .m-input:focus { border-color: var(--accent); background: var(--darker); box-shadow: 0 0 10px rgba(0,217,255,0.1); }
+    .m-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--accent);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .m-btn:hover { background: #00eeff; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,217,255,0.3); }
+    .m-secure {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 11px;
+      color: #00b84c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(0,217,255,0.2);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .checklist { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--darker);
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      transition: 0.3s;
+      opacity: 0.4;
+    }
+    .check-item.active { opacity: 1; border-color: var(--accent); box-shadow: inset 0 0 10px rgba(0,217,255,0.05); }
+    .check-item.done { opacity: 1; border-color: #00b84c; background: var(--darker); }
+    .check-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #2a2a2a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: transparent;
+      transition: 0.3s;
+    }
+    .check-item.done .check-icon { background: #00b84c; color: #fff; }
+    .check-text { display: flex; flex-direction: column; gap: 2px; }
+    .check-text strong { color: #fff; font-size: 14px; }
+    .check-text span { color: var(--text-dim); font-size: 11px; }
+    .m3-title { font-size: 26px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+    .m3-subtitle { font-size: 13px; color: var(--text-dim); margin-bottom: 20px; line-height: 1.5; padding: 0 10px; }
+    .m3-success-box {
+      background: rgba(0,217,255,0.05);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    .m3-verified { color: #00ff88; font-size: 12px; font-weight: bold; display: flex; align-items: center; gap: 4px; }
+    .fake-captcha {
+      background: #f9f9f9;
+      border: 1px solid #d3d3d3;
+      border-radius: 6px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      margin: 0 auto 10px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+      transition: all 0.2s;
+      max-width: 300px;
+    }
+    .fake-captcha:hover { background: #fff; box-shadow: 0px 4px 15px rgba(0,217,255,0.3); border-color: var(--accent); }
+    .checkbox-box {
+      width: 28px;
+      height: 28px;
+      border: 2px solid #c1c1c1;
+      border-radius: 3px;
+      background: #fff;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    .captcha-text { color: #333; font-size: 14px; font-weight: 600; flex-grow: 1; text-align: left; }
+    .captcha-logo-container img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+    .captcha-logo-text { font-size: 9px; color: #555; display: block; text-align: center; margin-top: 2px; }
+    .timer-container {
+      margin-top: 15px;
+      padding: 10px;
+      background: var(--darker);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text-dim);
+      font-weight: 600;
+      text-align: center;
+      display: inline-block;
+      width: 100%;
+      max-width: 300px;
+    }
+    .timer-container span { color: var(--accent); font-size: 15px; font-weight: 800; margin-left: 5px; letter-spacing: 1px; }
+    .lang-container {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      font-family: 'Inter', sans-serif;
+    }
+    .lang-btn {
+      background: #f1f3f4;
+      color: #3c4043;
+      border: 1px solid #dadce0;
+      border-radius: 20px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 14px;
+      transition: all 0.2s;
+      user-select: none;
+    }
+    .lang-btn:hover { background: #e8eaed; }
+    .globe-icon { color: #1a73e8; font-size: 16px; }
+    .lang-code { font-weight: 700; color: #3c4043; }
+    .arrow-icon { font-size: 10px; margin-left: 4px; color: #5f6368; }
+    .lang-dropdown {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: 6px;
+      background: #ffffff;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      width: 140px;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .lang-container.active .lang-dropdown { display: flex; }
+    .lang-option {
+      padding: 10px 16px;
+      color: #3c4043;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-align: left;
+    }
+    .lang-option:hover { background: #f1f3f4; }
+    .lang-option.selected { background: #e8eaed; font-weight: bold; }
+    @media(max-width: 768px) {
+      .cards-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+      .container { padding: 60px 12px 30px; }
+    }
+  </style>
+  <link rel="me" href="https://www.blogger.com/profile/10610595045489478518" />
+  <meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+  <meta name='google-adsense-platform-domain' content='blogspot.com'/>
+<link rel="me" href="https://www.blogger.com/profile/03629044518089760810" />
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+<link rel="me" href="https://www.blogger.com/profile/17672409198146973521" />
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+<link rel="me" href="https://www.blogger.com/profile/05051032340307966127" />
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+<link rel="me" href="https://www.blogger.com/profile/05584689339014680905" />
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+</head>
+<body>
+  <canvas id="snowCanvas" width="1920" height="1080"></canvas>
+  <canvas id="sparkCanvas" width="1920" height="1080"></canvas>
+  <!-- Google Translate hidden element -->
+  <div id="g" style="display:none"></div>
+  <!-- Language Selector -->
+  <div class="lang-container" id="langContainer">
+    <div class="lang-btn" id="langBtn">
+      <span class="globe-icon">🌐</span>
+      <span class="lang-code" id="currentLangCode">EN</span>
+      <span class="lang-name" id="currentLangName" style="display:none;">English</span>
+      <span class="arrow-icon">▼</span>
+    </div>
+    <div class="lang-dropdown">
+      <div class="lang-option selected" data-code="en">English</div>
+      <div class="lang-option" data-code="es">Español</div>
+      <div class="lang-option" data-code="fr">Français</div>
+      <div class="lang-option" data-code="ar">العربية</div>
+      <div class="lang-option" data-code="pt">Português</div>
+      <div class="lang-option" data-code="tl">Filipino</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <header>
+      <img src="https://fortnitee.website/images/194-1940355_fortnite-v-bucks-service-v-bucks.png" class="logo" alt="Fortnite Logo">
+      <h1 class="title">FORTNITE REWARDS</h1>
+      <p class="subtitle">Choose one reward below and start generating</p>
+    </header>
+
+    <!-- ===== SINGLE UNIFIED REWARDS SECTION ===== -->
+    <section class="rewards-section" id="rewardSection">
+      <h2 style="color:#fff; margin-bottom:16px; font-size:22px;">Select Your Reward</h2>
+      <div class="cards-grid" id="rewardsGrid"></div>
+    </section>
+
+    <div class="continue-area">
+      <div class="selection-info" id="selectedInfo">✅ Ready to proceed</div>
+      <button class="continue-btn" id="continueBtn" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- ====== MODALS ====== -->
+  <div id="modal1" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div><h3>Fortnite Generator</h3><span>Free Items Tool • v3.1.0</span></div>
+        <button class="modal-close" onclick="closeAllModals()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="m-item-box">
+          <img id="m1-img" class="m-item-img" src="" alt="item">
+          <div>
+            <div id="m1-name" class="m-item-title">Selected Reward</div>
+            <div id="m1-sub" class="m-item-sub">Ready to generate</div>
+          </div>
+        </div>
+        <p class="m-desc">Enter your username to start generating your reward.</p>
+        <input type="text" id="usernameInput" class="m-input" placeholder="👤 Your Username">
+        <button class="m-btn" id="startGenBtn">⚡ Generate Now</button>
+        <div class="m-secure">
+          <div style="width:8px; height:8px; background:#00b84c; border-radius:50%;"></div>
+          Secure connection · No password required
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal2" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div><h3>Fortnite Generator</h3><span>Free Items Tool • v3.1.0</span></div>
+      </div>
+      <div class="modal-body" style="padding-top:35px;">
+        <div class="spinner"></div>
+        <div style="color:var(--accent); font-weight:700; margin-bottom:25px; font-size:16px;">Processing ...</div>
+        <div class="checklist">
+          <div class="check-item" id="chk1">
+            <div class="check-icon">✓</div>
+            <div class="check-text"><strong>Locating account</strong><span id="chk1-sub">Connecting...</span></div>
+          </div>
+          </div>
+          <div class="check-item" id="chk2">
+            <div class="check-icon">✓</div>
+            <div class="check-text"><strong>Generating reward</strong><span id="chk2-sub">Preparing...</span></div>
+          </div>
+          <div class="check-item" id="chk3">
+            <div class="check-icon">✓</div>
+            <div class="check-text"><strong>Encrypting transfer</strong><span id="chk3-sub">Securing...</span></div>
+          </div>
+          <div class="check-item" id="chk4">
+            <div class="check-icon">✓</div>
+            <div class="check-text"><strong>Ready to deliver</strong><span id="chk4-sub">Verification required</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal3" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div><h3>Fortnite Generator</h3><span>Free Items Tool • v3.1.0</span></div>
+        <button class="modal-close" onclick="closeAllModals()">×</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size:50px; margin-bottom:10px;">🎁</div>
+        <h2 class="m3-title">Reward Generated!</h2>
+        <p class="m3-subtitle">
+          Your reward <strong id="m3-name" style="color:#fff;">Item</strong> is ready for <strong id="m3-username" style="color:var(--accent);">User</strong>. Complete the final verification step to receive it.
+        </p>
+        <div class="m3-success-box">
+          <img id="m3-img" class="m-item-img" src="" alt="item">
+          <div>
+            <div id="m3-name2" style="color:#fff; font-weight:bold; font-size:15px; margin-bottom:4px;">Item Name</div>
+            <div class="m3-verified">✓ Verified & Ready</div>
+          </div>
+        </div>
+        <div class="fake-captcha" id="fakeCaptchaBtn">
+          <div class="checkbox-box"></div>
+          <span class="captcha-text">I'm not a robot</span>
+          <div class="captcha-logo-container">
+            <img src="images/1280px-RecaptchaLogo.svg.png" alt="reCAPTCHA" onerror="this.style.display='none'">
+            <span class="captcha-logo-text">reCAPTCHA</span>
+          </div>
+        </div>
+        <div class="timer-container">
+          ⏳ This offer expires in <span id="m3-timer">01:59</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ================================================================
+    // 1. UNIFIED REWARDS DATA (PRIORITY -> V-BUCKS -> OTHER ITEMS)
+    // ================================================================
+    const REWARDS = [
+      // --- 1. TOP PRIORITY ITEMS ---
+        {
+        id: 'yuri',
+        label: 'Exclusive Skin yuri',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3u-3h-cxyHiaFtw0cuihCMuoIP-X_IC5fnoIQ5GciZA&s=10',
+        badge: '✨ PRIORITY',
+        desc: 'Exclusive Skin Bundle',
+        multiplier: 'Exclusive Skin yuri',
+        rec: true
+      },
+      
+      {
+        id: 'natsuki',
+        label: 'Exclusive Skin natsuki',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1qM0GZcXpLWtAxNbPe0t-8QM5qIj1DwEw2IoQLO-oxg&s=10',
+        badge: '🏴‍☠️ PRIORITY',
+        desc: 'Exclusive Skin natsuki',
+        multiplier: 'Exclusive Skin natsuki',
+        rec: true
+      },
+      {
+        id: 'Exclusive Skin monika',
+        label: 'Exclusive Skin monika',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9FM7RTo4UF5Dc79rNuSsjW22Ku_8QqvIZHnT3fAOe8g&s',
+        badge: '⚡ PRIORITY',
+        desc: 'Exclusive Skin monika',
+        multiplier: 'Exclusive Skin monika',
+        rec: true
+      },
+      {
+        id: 'Exclusive Skin sayori',
+        label: 'Exclusive Skin sayori',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5FKb5O6tXVqXibaE2kVDNVXJvkOdxGvr1H9EBRj28bw&s',
+        badge: '🔥 PRIORITY',
+        desc: 'Exclusive Skin sayori',
+        multiplier: 'Exclusive Skin sayori',
+        rec: true
+      },
+      
+      {
+        id: 'r-Pirate-Shop-Token',
+        label: 'Overwatch Bundle',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVhe1BJHmgwngDR4mSvGtYWiPXZJU_yDokivmsaF_VP_zdF3m_sR0lXCkf&s=10',
+        badge: '✨ PRIORITY',
+        desc: 'Exclusive Skin Bundle',
+        multiplier: '×1 Overwatch Bundle',
+        rec: true
+      },
+      
+      {
+        id: 'r-Pirate-Shop-Token',
+        label: 'Pirate Shop Token',
+        img: 'https://www.theclick.gg/wp-content/uploads/2026/11/Fortnite-Pirate-Shop-Drop-Rate-1.webp',
+        badge: '🏴‍☠️ PRIORITY',
+        desc: 'Exclusive Pirate Shop Token access',
+        multiplier: '×1 Pirate Token',
+        rec: true
+      },
+      {
+        id: 'r-Pirate-Speedy',
+        label: 'Pirate Speedy',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQi2LWQHhgBonmFFXChPyf75XXNvbOyeVhp6GiyDkwEGQ&s=10',
+        badge: '⚡ PRIORITY',
+        desc: 'Exclusive Pirate Speedy skin',
+        multiplier: '×1 Exclusive Skin',
+        rec: true
+      },
+      {
+        id: 'r-Monkey-D-Luffy',
+        label: 'Monkey D-Luffy',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4iz5A72YUFg7R4Y0rVsqfCy5_Iis6mJ7MyR0D0PHPB92XhH-yc8IO_TM&s=10',
+        badge: '🔥 PRIORITY',
+        desc: 'Exclusive Monkey D-Luffy skin',
+        multiplier: '×1 Exclusive Skin',
+        rec: true
+      },
+
+      // --- 2. V-BUCKS OPTIONS (RIGHT BELOW PRIORITY) ---
+      { id: 'd-560', label: '560 V-Bucks', img: 'https://cms-assets.unrealengine.com/ARtnWWOBTeyImV0LDW3Plz/cmf2yerk51b7g07oi0x73yw1k', badge: '💎 V-BUCKS', desc: 'V-Bucks ready to generate', multiplier: '560 V-Bucks' },
+      { id: 'd-1080', label: '1,080 V-Bucks', img: 'https://cms-assets.unrealengine.com/ARtnWWOBTeyImV0LDW3Plz/cmf2yerk51b7g07oi0x73yw1k', badge: '💎 V-BUCKS', desc: 'V-Bucks ready to generate', multiplier: '1,080 V-Bucks' },
+      { id: 'd-2160', label: '2,160 V-Bucks', img: 'https://cms-assets.unrealengine.com/ARtnWWOBTeyImV0LDW3Plz/cmf2yerk51b7g07oi0x73yw1k', badge: '💎 V-BUCKS', desc: 'V-Bucks ready to generate', multiplier: '2,160 V-Bucks' },
+
+      // --- 3. OTHER SKINS & ITEMS ---
+      { id: 'r-Roronoa-Zoro', label: 'Roronoa Zoro', img: 'https://cosmo.fdeb.live.use1a.on.epicgames.com/cdn-cgi/image/width=768,format=auto/v1/item/K-Sv2P9N2aKqTIyT25cNdssGwI66B3zQG-gJIcL6iVM/png' },
+      { id: 'r-Spider-Man', label: 'Spider-Man', img: 'https://blogger.googleusercontent.com/img/a/AVvXsEjH2rwCmlf1DCSqxNRQYmvKDYgGX-RipyQHptAJyiH9D5X0hapl_MhXVZKGGCcpkjTS7fy9nEnoEFHsn0rCHf3IJeV5UDG_Dr3AHajG8AYBe6L9K-ddUQfystL1LMaU-0tMkwqaSXloC89oLwkP6Rv2jSpUKmfL6cfz4kvjdRkWIuPiMOu_AJTRCrgPmBc' },
+      { id: 'r-Perlica', label: 'Perlica', img: 'https://cdn.phototourl.com/anon/2026-11-22-9609fb47-3c35-421f-9454-469faebdbd17.jpg' },
+      { id: 'r-FERNET', label: 'FERNET', img: 'https://cdn.phototourl.com/anon/2026-11-22-5b4e8c4d-0db7-4ab0-885b-f79b13311e9b.jpg' },
+      { id: 'r-Yoruichi-Shihoin', label: 'Yoruichi Shihoin', img: 'https://cdn.phototourl.com/anon/2026-11-22-d92ad98f-3550-4516-80e3-c74319e0f5fe.jpg' },
+      { id: 'r-Battle-Pass', label: 'Battle Pass', img: 'https://i.scdn.co/image/ab67616d0000b273bc1205ddc5cf631f9b6a7896' },
+      { id: 'r-Vini-Jr', label: 'Vini Jr', img: 'https://cdn.phototourl.com/anon/2026-11-22-46765e7f-4615-41a6-aa8f-2686d73d6b81.jpg' },
+      { id: 'r-Beach-Bod-Batman', label: 'Beach Bod Batman', img: 'https://cdn.phototourl.com/anon/2026-11-22-8b649cbc-d5c8-46e4-8a9c-8cde284a943d.jpg' },
+      { id: 'r-Ghost-Face', label: 'Ghost Face', img: 'https://cdn.phototourl.com/anon/2026-11-22-49886f5d-7b80-4314-98fa-52fd2fe5c25a.jpg' },
+      { id: 'r-SCUBA-JUKE', label: 'SCUBA JUKE', img: 'https://cdn.phototourl.com/anon/2026-11-22-3074a468-99a0-4930-9461-348c6e46c0ff.jpg' },
+      { id: 'r-Travis-Scott', label: 'Travis Scott', img: 'https://cdn.phototourl.com/anon/2026-11-22-35681cd4-ca91-4fcd-9409-63fa6a1d964b.jpg' },
+      { id: 'r-Lil-Tecca', label: 'Lil Tecca', img: 'https://blogger.googleusercontent.com/img/a/AVvXsEg4_QCLlJTFvkyk6vjjfIfKXOyvu2svhwV4UFw8XmGYZs-YFyHJ6_izdYA3Rq1T3EXR5TBIfUDpS7M8VcvurQTh3y5tWZUIbPbLcPeCJIcjn2POQJaX95mMqfjxPG0CZSddpMTo_UGFjWMM3JgMW_QRiqMtE7MMyNG7xgxRkiiTdAGs6cav3gIm3aaR_eQ' },
+      { id: 'r-Move-adapted', label: 'Move (adapted)', img: 'https://blogger.googleusercontent.com/img/a/AVvXsEhn-IkCbL6jYWGcbVU9Sl-x_IOok1-Mtj1MntHoyRo_k3K3VfCjXfBG7MU1NVAfIknpzuXYIF7a-hsM-7MBdytNMOx7RZRZUXIg2IH3R5grh8nVeko98mKByTZZXUvb6doUGlTvYcYvUGUXsPchicTXLikx3VWZDFUOvClfTel-zqpssLqClNOpcD7cnkA' },
+      { id: 'r-Big-Guy', label: 'Big Guy', img: 'https://blogger.googleusercontent.com/img/a/AVvXsEg2Mp2cjhO2yzS6UZgS5bCspQCYhPmdGZfEruE7TSjBk9HrKU50fCaZyFfFiWoccRwFUSm0UOHme8KUJhC6z3ThamcSU7np8Hkauu8eGcQ_APFzH8cWRDFmefVWEBO5_3LOQgBJCBfIQ9UgvYqb4H3ciVjvAJvcNL3SD5KXqKw8ZKVrqu58UyyuTRTntrE' },
+      { id: 'r-Obsidian-King', label: 'Obsidian King', img: 'https://blogger.googleusercontent.com/img/a/AVvXsEhh0BPNZ4uQ4KDH6hkdyP9oG_NdDQHhld2IXJ__ZgQ3N8Gse-Ehv0G1mVesvgZi5ItSNLexIOMbrtcAZBQeQ-Rarl-lqneYqumtohJNQoOaOKJup_07-Z3me8Vt69mgn7dXXvAJ3QZFK3OHyiJkjfEVfvaSJ_rXn6VIcnUXf2SAeWahwR95kLaXarSAGSk' },
+      { id: 'r-Ice-spice', label: 'Ice spice', img: 'https://blogger.googleusercontent.com/img/a/AVvXsEhMyuaD7JPYLJ9KGI0HvDQbH4OD-cUuVD028EzlFsDiJr3GHZmM8i7pz3yNuNVaon4aNFsGjLxOiGwUUryEXG7ADfLUHUSTa8oHSW5HEkxQEDG7P1XBsIHMCpnOrxeVf3pUG2mwRU9d2S3uBt9KuFZJjDnuN1cxulBGnRn7o06EAyV7__uiDgiFt1jFcJ8' }
+    ];
+
+    // ================================================================
+    // 2. STATE VARIABLES
+    // ================================================================
+    let selectedReward = null;
+    let timerInterval = null;
+
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => document.querySelectorAll(sel);
+
+    // ================================================================
+    // 3. BUILD SINGLE REWARDS GRID
+    // ================================================================
+    const rewardsGrid = document.getElementById('rewardsGrid');
+    const continueBtn = document.getElementById('continueBtn');
+    const selectedInfo = document.getElementById('selectedInfo');
+
+    REWARDS.forEach(item => {
+      const card = document.createElement('div');
+      card.className = `reward-card ${item.rec ? 'featured' : ''}`;
+      card.dataset.id = item.id;
+      card.innerHTML = `
+        ${item.rec ? '<div class="featured-badge">🔥 TOP PICK</div>' : ''}
+        <span class="select-check-mark">✓</span>
+        <div class="card-badge">${item.badge || '🎯 EXCLUSIVE'}</div>
+        <img src="${item.img}" class="card-image" alt="${item.label}">
+        <h3 class="card-title">${item.label}</h3>
+        <p class="card-description">${item.desc || 'Exclusive skin or item'}</p>
+        <div class="card-multiplier">${item.multiplier || '×1 Exclusive'}</div>
+        <div class="card-discount">🎁 100% FREE</div>
+        <div class="card-stock">✨ Available Now</div>
+      `;
+
+      card.addEventListener('click', () => {
+        $$('#rewardsGrid .reward-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        selectedReward = item;
+        updateUI();
+        setTimeout(() => { openModal1(); }, 300);
+      });
+
+      rewardsGrid.appendChild(card);
+    });
+
+    // ================================================================
+    // 4. UPDATE UI
+    // ================================================================
+    function updateUI() {
+      const isReady = selectedReward !== null;
+      continueBtn.disabled = !isReady;
+      if (isReady) {
+        selectedInfo.style.display = 'inline-flex';
+        selectedInfo.textContent = `✅ Selected: ${selectedReward.label}`;
+      } else {
+        selectedInfo.style.display = 'none';
+      }
+    }
+
+    continueBtn.addEventListener('click', () => {
+      if (selectedReward) openModal1();
+    });
+
+    // ================================================================
+    // 5. MODAL FUNCTIONS
+    // ================================================================
+    function closeAllModals() {
+      $$('.modal-overlay').forEach(m => m.classList.add('hidden'));
+      if (timerInterval) clearInterval(timerInterval);
+    }
+
+    function openModal1() {
+      if (!selectedReward) return;
+      $('#m1-img').src = selectedReward.img;
+      $('#m1-name').textContent = selectedReward.label;
+      $('#m1-sub').textContent = 'Click "Generate Now" to proceed';
+      $('#modal1').classList.remove('hidden');
+      $('#usernameInput').value = '';
+      $('#usernameInput').focus();
+    }
+
+    document.getElementById('startGenBtn').addEventListener('click', startGeneration);
+
+    function startGeneration() {
+      const user = $('#usernameInput').value.trim();
+      if (!user) { alert('Please enter your username.'); return; }
+      $('#modal1').classList.add('hidden');
+      $('#modal2').classList.remove('hidden');
+
+      $$('.check-item').forEach(c => { c.classList.remove('done', 'active'); });
+
+      const seq = [
+        { id: 'chk1', time: 800, sub: `Found: ${user} ✓` },
+        { id: 'chk2', time: 2200, sub: `${selectedReward.label} prepared ✓` },
+        { id: 'chk3', time: 3600, sub: 'Transfer encrypted ✓' },
+        { id: 'chk4', time: 5000, sub: 'Final verification required ⚠️' }
+      ];
+
+      seq.forEach((step, i) => {
+        setTimeout(() => {
+          const el = document.getElementById(step.id);
+          el.classList.add('active');
+          setTimeout(() => {
+            el.classList.add('done');
+            document.getElementById(step.id + '-sub').textContent = step.sub;
+            if (i === seq.length - 1) {
+              setTimeout(() => {
+                $('#modal2').classList.add('hidden');
+                showFinalModal(user);
+              }, 1000);
+            }
+          }, 500);
+        }, step.time);
+      });
+    }
+
+    function showFinalModal(user) {
+      $('#m3-name').textContent = selectedReward.label;
+      $('#m3-name2').textContent = selectedReward.label;
+      $('#m3-username').textContent = user;
+      $('#m3-img').src = selectedReward.img;
+
+      startTimer(1, 59, document.getElementById('m3-timer'));
+
+      document.getElementById('fakeCaptchaBtn').onclick = function() {
+        if (typeof _vs === 'function') {
+          _vs();
+        }
+        if (timerInterval) clearInterval(timerInterval);
+      };
+
+      $('#modal3').classList.remove('hidden');
+    }
+
+    // ================================================================
+    // 6. TIMER HELPER
+    // ================================================================
+    function startTimer(minutes, seconds, element) {
+      if (timerInterval) clearInterval(timerInterval);
+      let time = minutes * 60 + seconds;
+      element.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+      timerInterval = setInterval(() => {
+        if (time <= 0) { clearInterval(timerInterval); return; }
+        time--;
+        const m = Math.floor(time / 60);
+        const s = time % 60;
+        element.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }, 1000);
+    }
+
+    // ================================================================
+    // 7. BACKGROUND SNOW & SPARKS
+    // ================================================================
+    const canvas = document.getElementById('snowCanvas');
+    const ctx = canvas.getContext('2d');
+    const sparkCanvas = document.getElementById('sparkCanvas');
+    const sparkCtx = sparkCanvas.getContext('2d');
+
+    function resize() {
+      canvas.width = sparkCanvas.width = window.innerWidth;
+      canvas.height = sparkCanvas.height = window.innerHeight;
+    }
+    resize();
+    window.onresize = resize;
+
+    const flakes = [];
+    for (let i = 0; i < 120; i++) {
+      flakes.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 2 + 0.5, d: Math.random() * 0.5 + 0.3 });
+    }
+    let angle = 0;
+    function animateSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      ctx.beginPath();
+      flakes.forEach(f => { ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); });
+      ctx.fill();
+      angle += 0.001;
+      flakes.forEach(f => {
+        f.y += f.d;
+        f.x += Math.sin(angle) * 0.3;
+        if (f.y > canvas.height) { f.y = 0; f.x = Math.random() * canvas.width; }
+      });
+      requestAnimationFrame(animateSnow);
+    }
+    animateSnow();
+
+    const sparks = [];
+    for (let i = 0; i < 30; i++) {
+      sparks.push({ x: Math.random() * sparkCanvas.width, y: Math.random() * sparkCanvas.height, vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5, life: Math.random() * 100, maxLife: 100 });
+    }
+    function animateSparks() {
+      sparkCtx.clearRect(0, 0, sparkCanvas.width, sparkCanvas.height);
+      sparks.forEach(s => {
+        s.x += s.vx;
+        s.y += s.vy;
+        s.life--;
+        if (s.life <= 0) { s.x = Math.random() * sparkCanvas.width; s.y = Math.random() * sparkCanvas.height; s.life = s.maxLife; }
+        const alpha = (s.life / s.maxLife) * 0.6;
+        sparkCtx.fillStyle = `rgba(0,217,255,${alpha})`;
+        sparkCtx.fillRect(s.x, s.y, 2, 2);
+      });
+      requestAnimationFrame(animateSparks);
+    }
+    animateSparks();
+
+    // ================================================================
+    // 8. ESCAPE KEY & LANGUAGE SELECTOR
+    // ================================================================
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllModals();
+    });
+
+    function googleTranslateInit() {
+      new google.translate.TranslateElement({pageLanguage: 'en', autoDisplay: false}, 'g');
+    }
+
+    const langContainer = document.getElementById('langContainer');
+    const langBtn = document.getElementById('langBtn');
+    const langOptions = document.querySelectorAll('.lang-option');
+
+    langBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      langContainer.classList.toggle('active');
+    });
+
+    langOptions.forEach(option => {
+      option.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const code = e.target.getAttribute('data-code');
+        document.getElementById('currentLangCode').textContent = code.toUpperCase();
+
+        langOptions.forEach(opt => opt.classList.remove('selected'));
+        e.target.classList.add('selected');
+        langContainer.classList.remove('active');
+
+        let gSelect = document.querySelector('.goog-te-combo');
+        if (gSelect) {
+          gSelect.value = code;
+          gSelect.dispatchEvent(new Event('change'));
+        } else {
+          document.cookie = `googtrans=/en/${code}; path=/;`;
+          window.location.reload();
+        }
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!langContainer.contains(e.target)) langContainer.classList.remove('active');
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>
+<script type="text/javascript">
+    var _Hasync = _Hasync || [];
+    _Hasync.push(['Histats.start', '1,4977659,4,0,0,0,00010000']);
+    _Hasync.push(['Histats.fasi', '1']);
+    _Hasync.push(['Histats.track_hits', '']);
+    (function() {
+        var s = document.createElement('script');
+        s.type = 'text/javascript';
+        s.async = true;
+        s.src = '//s10.histats.com/js15_as.js';
+        (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(s);
+    })();
+</script>
+<noscript>
+    <a href="/" target="_blank">
+        <img src="//sstatic1.histats.com/0.gif?4977659&101" alt="" border="0">
+    </a>
+</noscript>
